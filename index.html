@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>표정수, 프로덕트 엔지니어</title>
+<meta name="description" content="늦고 어긋나는 상태를 찾아 고치는 프로덕트 엔지니어 표정수의 포트폴리오입니다.">
+<meta property="og:title" content="표정수, 프로덕트 엔지니어">
+<meta property="og:description" content="늦고 어긋나는 상태를 찾아 고칩니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231238a8'/><path d='M7 11h18M7 21h6' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="who">
+      <p class="name">표정수</p>
+      <p>프로덕트 엔지니어, 인턴·신입 지원</p>
+      <p class="links"><a href="mailto:pyo.develop@gmail.com">pyo.develop@gmail.com</a> <a href="https://github.com/pyo-dev03">GitHub</a></p>
+    </div>
+    <h1>늦고 어긋나는 상태를 찾아 고칩니다.</h1>
+    <ul class="wins">
+      <li><a href="#latency">
+        <span class="num"><s>23~28초</s> <b>0.14초</b></span>
+        <span class="say">PC의 변화를 폰이 아는 시간</span>
+      </a></li>
+      <li><a href="#presence">
+        <span class="num"><s>90초</s> <b>10초</b></span>
+        <span class="say">꺼진 기기를 알아차리는 기준</span>
+      </a></li>
+      <li><a href="#split">
+        <span class="num"><s>4,129줄</s> <b>467줄</b></span>
+        <span class="say">되돌린 기능을 다시 시작한 크기</span>
+      </a></li>
+    </ul>
+  </div>
+</header>
+
+<nav class="jump" aria-label="프로젝트 바로가기">
+  <div class="wrap">
+    <a href="#ghost">GHOST</a>
+    <a href="#space">경희 공간찾기</a>
+    <a href="#teamteam">TeamTeam</a>
+    <a href="#about">연락처</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<article class="project" id="ghost">
+  <header class="wrap brief">
+    <div>
+      <h2>GHOST</h2>
+      <p class="what">폰과 PC에서 딴짓을 감지하면 캐릭터가 먼저 말을 거는 집중 서비스</p>
+      <p class="share"><span style="--v:27%"></span><b>서버 코드 27%</b></p>
+      <dl class="facts">
+        <div><dt>역할</dt><dd>7명 팀의 총괄(PM), 동기화 개발</dd></div>
+        <div><dt>기간</dt><dd>2026년 9월~11월</dd></div>
+        <div><dt>팀원 작업</dt><dd>서버 전송 기본 구조, AI 판정</dd></div>
+        <div><dt>기술</dt><dd>Spring Boot, WebSocket, PostgreSQL, Kotlin</dd></div>
+      </dl>
+    </div>
+    <a class="shot" href="https://ghost-web-red.vercel.app"><img src="images/ghost.jpg" width="1280" height="860" alt="GHOST 소개 페이지. 영상 앱을 보는 폰 화면에서 유령 캐릭터가 지금 딴짓 중이냐고 묻는다."></a>
+  </header>
+
+  <section class="case wrap" id="latency">
+    <div class="text">
+      <h3>상태 반영 23~28초를 0.14초로</h3>
+      <p>서버는 변경을 바로 보내고 있었지만, 폰은 30초 주기 응답만 읽고 있었습니다. 서버를 고치지 않고 <b>폰에 실시간 수신을 추가</b>했습니다.</p>
+      <details>
+        <summary>왜 전부 WebSocket으로 바꾸지 않았나요?</summary>
+        <p>상태 보고는 저장됐는지 확인하고 실패하면 다시 보내야 해서 HTTP로 남겼습니다. 연결이 끊기면 1~30초 간격으로 다시 붙고, 그동안은 기존 응답을 씁니다.</p>
+        <p>0.14초는 싱가포르 운영 서버와 한국 사이에서 시험용 클라이언트로 10회 잰 중앙값(0.135초)입니다. 최댓값은 0.32초였습니다.</p>
+      </details>
+    </div>
+    <figure class="fig bars" aria-label="반영 시간 비교. 이전 23~28초, 이후 0.14초.">
+      <div><span>주기 조회</span><i class="old" style="--w:93%"></i><b>23~28초</b></div>
+      <div><span>실시간 수신</span><i class="new" style="--w:.5%"></i><b class="good">0.14초</b></div>
+    </figure>
+  </section>
+
+  <section class="case wrap" id="split">
+    <div class="text">
+      <h3>4,129줄을 되돌리고 작게 다시</h3>
+      <p>집중 시간 합산 기능이 세 클라이언트를 한 번에 바꾸며 들어와 다른 작업과 충돌했습니다. 당일 되돌린 뒤 <b>범위를 줄여 서버부터 차례로</b> 병합했습니다.</p>
+      <details>
+        <summary>무엇을 뺐나요?</summary>
+        <p>클라이언트 전송 큐와 화면 변경을 뺐습니다. 큐는 ‘동기화 대기 중’이 계속 보이는 문제가 있었습니다. 대신 기기가 이미 보내던 주기 신호로 서버가 시간을 계산합니다.</p>
+        <p>두 기기를 함께 써도 겹친 시간은 한 번만 세고, 합계가 세션 시간을 넘지 않는 것을 테스트로 고정했습니다.</p>
+      </details>
+    </div>
+    <figure class="fig blocks" aria-label="변경 크기 비교. 이전에는 4,129줄 한 번, 이후에는 서버 467줄, Android 108줄, PC 87줄.">
+      <div class="big"><b>4,129줄</b><span>77개 파일을 한 번에, 되돌림</span></div>
+      <div class="small">
+        <p><i style="--h:467"></i><b>467줄</b><span>서버</span></p>
+        <p><i style="--h:108"></i><b>108줄</b><span>Android</span></p>
+        <p><i style="--h:87"></i><b>87줄</b><span>PC</span></p>
+      </div>
+    </figure>
+  </section>
+
+  <section class="case wrap" id="presence">
+    <div class="text">
+      <h3>꺼진 기기를 90초 대신 10초에</h3>
+      <p>폰이 꺼져도 PC는 최대 90초 동안 옛 상태를 따라갔습니다. <b>WebSocket 끊김을 신호로 쓰고 10초만 기다려</b> 잠깐 끊긴 경우를 걸러냅니다.</p>
+      <details>
+        <summary>서버가 여러 대면 어떻게 하나요?</summary>
+        <p>지금은 끊김 정보가 서버 한 대의 메모리에 있습니다. 재시작하면 90초 규칙으로 돌아갑니다. 서버를 늘리려면 Redis 같은 공유 저장소가 필요합니다.</p>
+        <p>유예, 재연결, 중복 종료는 실제 WebSocket을 여닫는 통합 테스트로 확인했습니다.</p>
+      </details>
+    </div>
+    <figure class="fig bars" aria-label="감지 기준 비교. 이전 90초, 이후 10초.">
+      <div><span>주기 신호</span><i class="old" style="--w:100%"></i><b>90초</b></div>
+      <div><span>끊김 감지</span><i class="new" style="--w:11.1%"></i><b class="good">10초</b></div>
+    </figure>
+  </section>
+</article>
+
+<article class="project" id="space">
+  <header class="wrap brief">
+    <div>
+      <h2>경희 공간찾기</h2>
+      <p class="what">인원, 소음, 콘센트 조건으로 교내 모임 공간을 찾는 서비스</p>
+      <p class="share"><span style="--v:41%"></span><b>백엔드 코드 41%</b></p>
+      <dl class="facts">
+        <div><dt>역할</dt><dd>5명 팀에서 API 14개와 장애 알림</dd></div>
+        <div><dt>기간</dt><dd>2026년 10월~12월</dd></div>
+        <div><dt>팀원 작업</dt><dd>AWS 기본 인프라, 부하 테스트</dd></div>
+        <div><dt>기술</dt><dd>Spring Boot, JPA, PostgreSQL, Terraform, Lambda</dd></div>
+      </dl>
+    </div>
+    <div class="shot phone"><img src="images/space.jpg" width="780" height="1130" alt="경희 공간찾기 첫 화면. 지도 아래에서 팀 프로젝트, 사담, 개인 작업 중 하나를 고른다."></div>
+  </header>
+
+  <section class="case wrap" id="lock">
+    <div class="text">
+      <h3>동시에 저장해도 처리 결과가 남게</h3>
+      <p>관리자가 요청을 처리하는 순간 사용자가 다시 저장하면 처리 결과가 지워질 수 있었습니다. <b>양쪽 조회에 쓰기 잠금을 걸어</b> 순서대로 처리합니다.</p>
+      <details>
+        <summary>왜 비관적 잠금인가요?</summary>
+        <p>요청 한 건에서 드물게 겹치는 작업이라, 재시도 코드가 필요한 낙관적 잠금보다 단순하다고 봤습니다.</p>
+        <p>처리 후 다시 저장하는 순서는 테스트했습니다. 두 트랜잭션을 실제로 겹치는 테스트는 아직 없어 다음에 보완할 항목입니다.</p>
+      </details>
+    </div>
+    <figure class="fig lanes" aria-label="잠금 전후 비교. 이전에는 사용자 저장이 관리자 처리 결과를 지울 수 있고, 이후에는 처리가 끝날 때까지 기다렸다가 새 요청이 된다.">
+      <div>
+        <h4>잠금 없음</h4>
+        <p><span>관리자</span><i class="a" style="--s:0;--e:55">처리</i></p>
+        <p><span>사용자</span><i class="x" style="--s:30;--e:100">저장, 결과 지움</i></p>
+      </div>
+      <div>
+        <h4>쓰기 잠금</h4>
+        <p><span>관리자</span><i class="a" style="--s:0;--e:55">처리</i></p>
+        <p><span>사용자</span><i class="w" style="--s:30;--e:55">대기</i><i class="n" style="--s:55;--e:100">새 요청</i></p>
+      </div>
+    </figure>
+  </section>
+
+  <section class="case wrap" id="alert">
+    <div class="text">
+      <h3>오류 없이 사라지는 이벤트에 알림</h3>
+      <p>앱은 4xx를 받은 이벤트를 버립니다. 화면은 멀쩡한데 이용 지표만 틀어질 수 있어, <b>수집 오류가 1건만 나도 팀 채널로</b> 알립니다.</p>
+      <details>
+        <summary>왜 Lambda를 직접 만들었나요?</summary>
+        <p>AWS의 관리형 알림 연동은 Discord를 지원하지 않습니다. 기존 알람 토픽을 구독하는 약 100줄짜리 함수로 해결했습니다.</p>
+        <p>당번이 없는 팀이라 다음 날 조치할 수 없는 알림과 오탐이 많은 조건은 뺐습니다. 발생과 복구 알림이 실제로 오는 것까지 확인했습니다.</p>
+      </details>
+    </div>
+    <figure class="fig flow" aria-label="알림 흐름. CloudWatch 알람과 배포 실패가 Lambda를 거쳐 Discord로 전송된다.">
+      <ol>
+        <li><b>감지</b><span>수집 오류·중단, 접속 실패, 배포 실패</span></li>
+        <li><b>변환</b><span>SNS·EventBridge를 거쳐 Lambda</span></li>
+        <li class="end"><b>확인</b><span>Discord에 장애와 복구 알림</span></li>
+      </ol>
+    </figure>
+  </section>
+
+  <p class="wrap aside">팀원이 진행한 부하 테스트에서 제 API가 포함된 서버는 목표(30 RPS, p99 500ms)의 두 배인 60 RPS를 p99 163ms로 처리했습니다.</p>
+</article>
+
+<article class="project" id="teamteam">
+  <header class="wrap brief">
+    <div>
+      <h2>TeamTeam</h2>
+      <p class="what">공지, 할 일, 회의, 채팅을 모은 대학 팀 프로젝트 협업 도구</p>
+      <p class="share"><span style="--v:86%"></span><b>백엔드 코드 86%</b></p>
+      <dl class="facts">
+        <div><dt>역할</dt><dd>7명 팀의 백엔드 주 개발, 중반부터 팀장</dd></div>
+        <div><dt>기간</dt><dd>2026년 5월~6월</dd></div>
+        <div><dt>기술</dt><dd>FastAPI, PostgreSQL, WebSocket, AWS</dd></div>
+        <div><dt>코드</dt><dd><a href="https://github.com/pyo-dev03/TeamTeam_backend">GitHub 저장소</a></dd></div>
+      </dl>
+    </div>
+    <figure class="areas" aria-label="API 10개 영역">
+      <figcaption>API 10개 영역의 초기 설계와 구현</figcaption>
+      <ul><li>인증</li><li>사용자</li><li>팀</li><li>공지</li><li>업무</li><li>AI 일정</li><li>자료</li><li>채팅</li><li>상호평가</li><li>회의</li></ul>
+    </figure>
+  </header>
+
+  <section class="case wrap" id="login">
+    <div class="text">
+      <h3>CORS로 보인 로그인 장애의 진짜 원인</h3>
+      <p>브라우저 오류만 보고 CORS 설정을 의심하며 시간을 썼습니다. 원인은 DB 키였습니다. 이후로는 <b>화면보다 서버 로그를 먼저</b> 봅니다.</p>
+      <details>
+        <summary>어떻게 찾았나요?</summary>
+        <p>보안·인프라를 맡은 팀원들이 DB 쪽 오류라고 짚어 줬습니다. 키를 바꿔 해결한 뒤 원인과 확인 방법을 문서로 남겼습니다.</p>
+      </details>
+    </div>
+    <figure class="fig flow" aria-label="장애 원인. 잘못된 DB 키 때문에 서버가 500을 응답했고, 브라우저에는 CORS 오류로 보였다.">
+      <ol>
+        <li><b>보인 것</b><span>브라우저의 CORS 오류</span></li>
+        <li><b>실제 응답</b><span>CORS 헤더가 빠진 서버 500</span></li>
+        <li class="end"><b>원인</b><span>Secrets Manager의 유효하지 않은 DB 키</span></li>
+      </ol>
+    </figure>
+  </section>
+</article>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>기술</h2>
+      <p><b>주로 쓰는 것</b><br>Java, Spring Boot, JPA, PostgreSQL, WebSocket, JUnit</p>
+      <p><b>프로젝트에서 써 본 것</b><br>FastAPI, Kotlin, Docker, GitHub Actions, AWS, Terraform</p>
+      <p><b>AI 도구</b><br>Claude Code로 구현하고 커밋에 표시를 남깁니다. 범위와 규칙은 직접 정하고 테스트로 확인합니다.</p>
+    </div>
+    <div>
+      <h2>수상과 개인 작업</h2>
+      <p><b>2026 로커톤 대상</b><br>NFC 스탬프 투어 백엔드 담당</p>
+      <p><b><a href="https://github.com/pyo-dev03/mealservices">MealService</a></b><br>Spring Boot 식단 관리 서비스를 혼자 만들어 라즈베리파이에 배포</p>
+    </div>
+    <div>
+      <h2>연락처</h2>
+      <p><a href="mailto:pyo.develop@gmail.com">pyo.develop@gmail.com</a><br><a href="https://github.com/pyo-dev03">github.com/pyo-dev03</a></p>
+      <p>경희대학교 컴퓨터공학과<br>2028년 2월 졸업 예정</p>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>
