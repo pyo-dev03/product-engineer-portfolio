@@ -4,14 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>표정수, 프로덕트 엔지니어</title>
-<meta name="description" content="불편한 순간을 찾아 제품으로 고치는 프로덕트 엔지니어 표정수의 포트폴리오입니다.">
+<meta name="description" content="AI Agent로 제품을 만드는 프로덕트 엔지니어 표정수의 포트폴리오입니다.">
 <meta property="og:title" content="표정수, 프로덕트 엔지니어">
-<meta property="og:description" content="불편한 순간을 찾아 제품으로 고칩니다.">
+<meta property="og:description" content="AI Agent와 함께 제품을 빠르게 만듭니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyo-dev03.github.io/product-engineer-portfolio/">
+<meta property="og:image" content="https://pyo-dev03.github.io/product-engineer-portfolio/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2317694c'/><path d='M7 11h18M7 21h6' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -23,12 +29,13 @@
       <p>프로덕트 엔지니어, 인턴·신입 지원</p>
       <p class="links"><a href="mailto:pyo.develop@gmail.com">pyo.develop@gmail.com</a> <a href="https://github.com/pyo-dev03">GitHub</a></p>
     </div>
-    <h1>불편한 순간을 찾아 제품으로 고칩니다.</h1>
+    <h1>AI Agent와 함께 제품을 빠르게 만듭니다.</h1>
+    <p class="lead">무엇을 만들지와 지킬 규칙은 제가 정하고, 구현은 Claude Code에 맡깁니다. 아래 세 제품을 모두 이렇게 만들었습니다.</p>
     <ul class="products">
       <li class="p-ghost"><a href="#ghost">
         <strong>GHOST</strong>
         <span class="say">딴짓하면 유령이 먼저 말을 거는 집중 서비스</span>
-        <span class="proof">기기 간 상태 반영 23~28초에서 0.14초로</span>
+        <span class="proof">7명 팀의 총괄(PM), 이번 겨울 출시 준비 중</span>
         <span class="art"><img class="ghost" src="images/ghost-alert.webp" width="232" height="280" alt=""><img class="screen" src="images/ghost-app.webp" width="640" height="1428" alt=""></span>
       </a></li>
       <li class="p-stamp"><a href="#localthon">
@@ -63,25 +70,44 @@
     <div>
       <h2>GHOST</h2>
       <p class="what">폰과 PC에서 딴짓을 감지하면 캐릭터가 먼저 말을 거는 집중 서비스</p>
-      <p class="share"><span style="--v:27%"></span><b>서버 코드 27%</b></p>
       <dl class="facts">
-        <div><dt>역할</dt><dd>7명 팀의 총괄(PM), 동기화 개발</dd></div>
+        <div><dt>역할</dt><dd>7명 팀의 총괄(PM), 쉬기 규칙과 기기 간 동기화 개발</dd></div>
         <div><dt>기간</dt><dd>2026년 9월~11월</dd></div>
-        <div><dt>팀원 작업</dt><dd>서버 전송 기본 구조, AI 판정</dd></div>
+        <div><dt>팀원 작업</dt><dd>Android·PC 앱의 많은 부분, WebSocket 서버 기본 구조, AI 판정</dd></div>
         <div><dt>기술</dt><dd>Spring Boot, WebSocket, PostgreSQL, Kotlin</dd></div>
+        <div><dt>상태</dt><dd>2026년 겨울방학 출시 준비 중, <a href="https://ghost-web-red.vercel.app">소개 페이지</a></dd></div>
       </dl>
     </div>
-    <a class="shot" href="https://ghost-web-red.vercel.app"><img src="images/ghost.jpg" width="1280" height="860" alt="GHOST 소개 페이지. 영상 앱을 보는 폰 화면에서 유령 캐릭터가 지금 딴짓 중이냐고 묻는다."></a>
+    <div class="shot phone night"><img src="images/ghost-app.webp" width="640" height="1428" alt="영상 앱 위에 유령 캐릭터가 나타나 운영체제 과제를 딱 15초만 해보자고 제안하는 화면."></div>
   </header>
+
+  <section class="case wrap" id="agent">
+    <div class="text">
+      <h3>AI Agent에게 맡기되, 확인 못 한 것까지 적게</h3>
+      <p>여러 사람이 각자 AI Agent를 쓰면 코드 방식이 쉽게 갈라집니다. <b>모든 Agent가 먼저 읽는 규칙 문서를 팀과 함께 관리</b>하고, 저는 작업 원칙을 정리해 넣었습니다.</p>
+      <details>
+        <summary>어떤 원칙인가요?</summary>
+        <p>불확실하면 가정하지 말고 질문하기, 요청받지 않은 기능은 만들지 않기, 필요한 범위만 고치기입니다. 작업하며 새로 정한 규칙은 같은 문서에 다시 적습니다.</p>
+        <p>기기 끊김 감지 작업에서는 서버 테스트 267개를 통과한 결과와 함께, 실제 기기에서는 확인하지 않았다는 점도 PR에 남겼습니다.</p>
+      </details>
+    </div>
+    <figure class="fig flow" aria-label="AI Agent 작업 흐름. 이슈로 범위를 정하고, Agent가 규칙 문서를 읽고 구현하고, 테스트 결과와 확인하지 못한 것을 PR에 적는다.">
+      <ol>
+        <li><b>범위 정하기</b><span>이슈에 문제와 할 일을 적음</span></li>
+        <li><b>Agent가 구현</b><span>규칙 문서(AGENTS.md)를 먼저 읽고 작업</span></li>
+        <li class="end"><b>확인하고 병합</b><span>테스트 결과와 확인 못 한 것을 PR에 기록</span></li>
+      </ol>
+    </figure>
+  </section>
 
   <section class="case wrap" id="rest">
     <div class="text">
       <h3>쉬었다고 벌주지 않고, 미루기는 막게</h3>
-      <p>쉬는 동안에도 딴짓 시간이 쌓여, 끝나자마자 유령이 화면을 가릴 수 있었습니다. <b>쉬면 모두 멈추고 0부터 다시 세되, 딴짓하다 쉰 사람이 또 딴짓하면 바로 복귀를 제안</b>합니다.</p>
+      <p>PC에서는 쉬는 동안에도 딴짓 시간이 쌓였습니다. <b>쉬면 모두 멈추고 0부터 다시 세되, 딴짓하다 쉰 사람이 또 딴짓하면 바로 복귀를 제안</b>합니다.</p>
       <details>
         <summary>왜 0부터만 세지 않았나요?</summary>
         <p>쉬기를 반복해 개입을 계속 피할 수 있기 때문입니다. 대신 가장 강한 화면 가리기가 아니라 복귀 제안부터 시작합니다. 쉬고 나서 실제로 집중했다면 평소처럼 0부터 셉니다.</p>
-        <p>문제는 팀원이 이슈로 올렸고, 저는 규칙을 문서로 정리해 Android와 PC에 함께 구현했습니다.</p>
+        <p>문제는 팀원이 이슈로 올렸고, 저는 규칙을 문서로 정리해 Android와 PC에 같은 규칙으로 넣었습니다.</p>
       </details>
     </div>
     <figure class="fig flow" aria-label="쉬기 규칙. 딴짓 중에 쉬면 시간과 단계가 멈추고, 끝나면 0부터 다시 세며, 또 딴짓하면 바로 복귀를 제안한다.">
@@ -93,55 +119,26 @@
     </figure>
   </section>
 
-  <section class="case wrap" id="latency">
+  <section class="case wrap" id="sync">
     <div class="text">
-      <h3>상태 반영 23~28초를 0.14초로</h3>
-      <p>서버는 변경을 바로 보내고 있었지만, 폰은 30초 주기 응답만 읽고 있었습니다. 서버를 고치지 않고 <b>폰에 실시간 수신을 추가</b>했습니다.</p>
+      <h3>폰과 PC가 서로의 변화를 바로 알게</h3>
+      <p>폰은 PC의 상태를 30초마다 확인해 늦게 알아챘고, 꺼진 기기는 최대 90초 동안 켜진 것으로 보였습니다. <b>변화는 바로 받고, 끊긴 기기는 10초 뒤에 제외</b>하게 했습니다.</p>
       <details>
         <summary>왜 전부 WebSocket으로 바꾸지 않았나요?</summary>
-        <p>상태 보고는 저장됐는지 확인하고 실패하면 다시 보내야 해서 HTTP로 남겼습니다. 연결이 끊기면 1~30초 간격으로 다시 붙고, 그동안은 기존 응답을 씁니다.</p>
-        <p>0.14초는 싱가포르 운영 서버와 한국 사이에서 시험용 클라이언트로 10회 잰 중앙값(0.135초)입니다. 최댓값은 0.32초였습니다.</p>
+        <p>각 기기의 상태 보고는 서버에 꼭 저장돼야 해서 HTTP로 남겼습니다. 실시간 연결이 끊기면 1~30초 간격으로 다시 붙고, 그동안은 기존 응답을 씁니다.</p>
+        <p>끊김 정보는 서버 한 대의 메모리에만 있습니다. 서버를 늘리려면 공유 저장소가 필요합니다.</p>
       </details>
-    </div>
-    <figure class="fig bars" aria-label="반영 시간 비교. 이전 23~28초, 이후 0.14초.">
-      <div><span>주기 조회</span><i class="old" style="--w:93%"></i><b>23~28초</b></div>
-      <div><span>실시간 수신</span><i class="new" style="--w:.5%"></i><b class="good">0.14초</b></div>
-    </figure>
-  </section>
-
-  <section class="case wrap" id="split">
-    <div class="text">
-      <h3>4,129줄을 되돌리고 작게 다시</h3>
-      <p>집중 시간 합산 기능이 세 클라이언트를 한 번에 바꾸며 들어와 다른 작업과 충돌했습니다. 당일 되돌린 뒤 <b>범위를 줄여 서버부터 차례로</b> 병합했습니다.</p>
       <details>
-        <summary>무엇을 뺐나요?</summary>
-        <p>클라이언트 전송 큐와 화면 변경을 뺐습니다. 큐는 ‘동기화 대기 중’이 계속 보이는 문제가 있었습니다. 대신 기기가 이미 보내던 주기 신호로 서버가 시간을 계산합니다.</p>
-        <p>두 기기를 함께 써도 겹친 시간은 한 번만 세고, 합계가 세션 시간을 넘지 않는 것을 테스트로 고정했습니다.</p>
+        <summary>실제로 얼마나 빨라졌나요?</summary>
+        <p>실제 폰 화면에 뜨기까지의 시간은 아직 재지 않았습니다. 지금 있는 값은 팀원이 운영 서버에서 시험용 클라이언트로 10회 잰 전송 시간이고, 중앙값은 0.135초입니다.</p>
       </details>
     </div>
-    <figure class="fig blocks" aria-label="변경 크기 비교. 이전에는 4,129줄 한 번, 이후에는 서버 467줄, Android 108줄, PC 87줄.">
-      <div class="big"><b>4,129줄</b><span>77개 파일을 한 번에, 되돌림</span></div>
-      <div class="small">
-        <p><i style="--h:467"></i><b>467줄</b><span>서버</span></p>
-        <p><i style="--h:108"></i><b>108줄</b><span>Android</span></p>
-        <p><i style="--h:87"></i><b>87줄</b><span>PC</span></p>
-      </div>
-    </figure>
-  </section>
-
-  <section class="case wrap" id="presence">
-    <div class="text">
-      <h3>꺼진 기기를 90초 대신 10초에</h3>
-      <p>폰이 꺼져도 PC는 최대 90초 동안 옛 상태를 따라갔습니다. <b>WebSocket 끊김을 신호로 쓰고 10초만 기다려</b> 잠깐 끊긴 경우를 걸러냅니다.</p>
-      <details>
-        <summary>서버가 여러 대면 어떻게 하나요?</summary>
-        <p>지금은 끊김 정보가 서버 한 대의 메모리에 있습니다. 재시작하면 90초 규칙으로 돌아갑니다. 서버를 늘리려면 Redis 같은 공유 저장소가 필요합니다.</p>
-        <p>유예, 재연결, 중복 종료는 실제 WebSocket을 여닫는 통합 테스트로 확인했습니다.</p>
-      </details>
-    </div>
-    <figure class="fig bars" aria-label="감지 기준 비교. 이전 90초, 이후 10초.">
-      <div><span>주기 신호</span><i class="old" style="--w:100%"></i><b>90초</b></div>
-      <div><span>끊김 감지</span><i class="new" style="--w:11.1%"></i><b class="good">10초</b></div>
+    <figure class="fig flow" aria-label="동기화 규칙. 상태가 바뀌면 바로 알리고, 연결이 끊기면 10초 기다린 뒤 제외하고, 다시 연결되면 바로 되돌린다.">
+      <ol>
+        <li><b>상태가 바뀌면</b><span>30초를 기다리지 않고 바로 알림</span></li>
+        <li><b>연결이 끊기면</b><span>10초 기다려 잠깐 끊긴 경우를 걸러냄</span></li>
+        <li class="end"><b>다시 연결되면</b><span>켜진 기기로 바로 되돌림</span></li>
+      </ol>
     </figure>
   </section>
 </article>
@@ -151,7 +148,6 @@
     <div>
       <h2>공방거리 스탬프 투어</h2>
       <p class="what">수원 공방거리의 토템에 폰을 대면 가게 캐릭터가 모이는 웹 서비스. 2026 로커톤 대상</p>
-      <p class="share"><span style="--v:100%"></span><b>프론트·서버 커밋 100%</b></p>
       <dl class="facts">
         <div><dt>역할</dt><dd>프론트엔드, 서버, DB 구현 전담</dd></div>
         <div><dt>기간</dt><dd>2026년 5월~6월</dd></div>
@@ -160,7 +156,10 @@
         <div><dt>코드</dt><dd><a href="https://github.com/pyo-dev03/26-1_local_thon_frontend">프론트엔드</a>, <a href="https://github.com/pyo-dev03/26-1_local_thon_backend">서버</a></dd></div>
       </dl>
     </div>
-    <div class="shot phone"><img src="images/localthon.jpg" width="780" height="1248" alt="나의 스탬프 화면. 13개 중 5개를 모았고, 모은 가게의 고양이 캐릭터만 색이 있다."></div>
+    <figure class="shot phone film">
+      <video controls muted playsinline preload="none" poster="images/localthon-poster.jpg" width="442" height="960" aria-label="지도에서 가게를 찾고 토템에 폰을 대어 스탬프를 받는 화면 녹화"><source src="images/localthon-demo.mp4" type="video/mp4"></video>
+      <figcaption>토템에 폰을 대고 스탬프를 받는 화면</figcaption>
+    </figure>
   </header>
 
   <section class="case wrap" id="stamp">
@@ -169,7 +168,7 @@
       <p>팀 피드백을 받아 실루엣과 물음표를 차례로 화면에 넣어 봤습니다. 최종안은 <b>캐릭터는 알아볼 수 있고 색만 빠진 흑백</b>입니다. 스탬프를 모으면 색이 채워집니다.</p>
       <details>
         <summary>다른 화면도 흑백인가요?</summary>
-        <p>가게를 둘러보는 화면과 캐릭터 도감은 처음부터 컬러로 보여줍니다. 수집 현황을 보여줄 때만 색으로 구분합니다.</p>
+        <p>가게를 둘러보는 화면에서는 항상 컬러로 보여줍니다. 수집 현황을 보여줄 때만 색으로 구분합니다.</p>
         <p>같은 캐릭터 부품에 옵션을 두어, 피드백이 올 때마다 모든 화면을 따로 고치지 않게 했습니다.</p>
       </details>
     </div>
@@ -205,7 +204,6 @@
     <div>
       <h2>TeamTeam</h2>
       <p class="what">공지, 할 일, 회의, 채팅을 모은 대학 팀 프로젝트 협업 도구</p>
-      <p class="share"><span style="--v:86%"></span><b>백엔드 코드 86%</b></p>
       <dl class="facts">
         <div><dt>역할</dt><dd>7명 팀의 백엔드 주 개발, 중반부터 팀장</dd></div>
         <div><dt>기간</dt><dd>2026년 5월~6월</dd></div>
@@ -237,37 +235,19 @@
       </ol>
     </figure>
   </section>
-
-  <section class="case wrap" id="login">
-    <div class="text">
-      <h3>CORS로 보인 로그인 장애의 진짜 원인</h3>
-      <p>브라우저 오류만 보고 CORS 설정을 의심하며 시간을 썼습니다. 원인은 DB 키였습니다. 이후로는 <b>화면보다 서버 로그를 먼저</b> 봅니다.</p>
-      <details>
-        <summary>어떻게 찾았나요?</summary>
-        <p>보안·인프라를 맡은 팀원들이 DB 쪽 오류라고 짚어 줬습니다. 키를 바꿔 해결한 뒤 원인과 확인 방법을 문서로 남겼습니다.</p>
-      </details>
-    </div>
-    <figure class="fig flow" aria-label="장애 원인. 잘못된 DB 키 때문에 서버가 500을 응답했고, 브라우저에는 CORS 오류로 보였다.">
-      <ol>
-        <li><b>보인 것</b><span>브라우저의 CORS 오류</span></li>
-        <li><b>실제 응답</b><span>CORS 헤더가 빠진 서버 500</span></li>
-        <li class="end"><b>원인</b><span>Secrets Manager의 유효하지 않은 DB 키</span></li>
-      </ol>
-    </figure>
-  </section>
 </article>
 
 <section class="about" id="about">
   <div class="wrap">
     <div>
       <h2>기술</h2>
-      <p><b>주로 쓰는 것</b><br>Java, Spring Boot, FastAPI, PostgreSQL, WebSocket</p>
-      <p><b>프로젝트에서 써 본 것</b><br>Next.js, TypeScript, Kotlin, Docker, GitHub Actions, AWS</p>
-      <p><b>AI 도구</b><br>Claude Code로 구현하고 커밋에 표시를 남깁니다. 범위와 규칙은 직접 정하고 테스트로 확인합니다.</p>
+      <p><b>AI 도구</b><br>Claude Code. GHOST 커밋 대부분에 함께 작업한 표시가 남아 있습니다.</p>
+      <p><b>서버</b><br>Spring Boot, FastAPI, PostgreSQL, WebSocket</p>
+      <p><b>화면과 배포</b><br>Next.js, TypeScript, Kotlin, Docker, GitHub Actions, AWS</p>
     </div>
     <div>
       <h2>그 밖의 작업</h2>
-      <p><b>경희 공간찾기</b><br>교내 모임 공간 서비스에서 API 14개와 장애 알림 담당</p>
+      <p><b>경희 공간찾기</b><br>교내 모임 공간 서비스에서 후기, 재조사 요청, 도보 경로 등의 API와 Discord 운영 알림 설정 담당</p>
       <p><b><a href="https://github.com/pyo-dev03/mealservices">MealService</a></b><br>Spring Boot 식단 관리 서비스를 혼자 만들어 라즈베리파이에 배포</p>
     </div>
     <div>
