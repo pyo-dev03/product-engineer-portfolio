@@ -29,7 +29,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
 .name { font-size: 1.5rem; font-weight: 700; }
 .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 h1 { margin-block: 3rem 0; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.2; letter-spacing: -.04em; font-weight: 700; text-wrap: balance; }
-.lead { margin-block: 1rem 2.25rem; max-width: 42rem; font-size: 1.25rem; line-height: 1.6; color: var(--soft); }
+.lead { margin-block: 1rem 2.25rem; max-width: 48rem; text-wrap: balance; font-size: 1.25rem; line-height: 1.6; color: var(--soft); }
 
 /* 제품마다 자기 색을 갖고, 로커톤을 가장 크게 둔다 */
 .products { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: repeat(2, minmax(15rem, auto)); gap: 1.25rem; }
@@ -40,10 +40,10 @@ h1 { margin-block: 3rem 0; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height:
 .proof { display: block; font-size: 1rem; line-height: 1.6; opacity: .78; }
 .p-stamp { grid-row: span 2; }
 .p-stamp a { background: var(--yolk); padding: 2rem 2.25rem; }
-.p-stamp strong { max-width: 50%; font-size: 2.25rem; line-height: 1.25; }
+.p-stamp strong { max-width: 50%; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.25; }
 .p-stamp .say, .p-stamp .proof { max-width: 46%; margin-top: .5rem; text-wrap: balance; }
 .p-stamp .say { font-size: 1.25rem; }
-.screen { position: absolute; right: 2.25rem; top: 2.25rem; width: min(17rem, 45%); border: 7px solid #fff; border-radius: 34px; }
+.screen { position: absolute; right: 2.25rem; top: 2.25rem; width: min(17rem, 42%); border: 7px solid #fff; border-radius: 34px; }
 .cat { position: absolute; left: 3.5rem; bottom: 0; width: min(8.5rem, 26%); }
 .p-ghost a { background: var(--night); color: #fff; }
 .p-ghost .say, .p-ghost .proof { max-width: 62%; text-wrap: balance; }
@@ -124,11 +124,11 @@ details p { margin-top: .625rem; color: var(--soft); font-size: 1.0625rem; }
   .lead { margin-block: .75rem 1.5rem; font-size: 1.0625rem; }
   .products { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .products a { padding: 1.25rem; }
-  .p-stamp a { height: 28rem; padding: 1.5rem 1.25rem; }
+  .p-stamp a { height: 29.5rem; padding: 1.5rem 1.25rem; }
   .p-stamp strong { max-width: none; font-size: 1.75rem; }
   .p-stamp .say, .p-stamp .proof { max-width: none; margin-top: .125rem; }
   .p-stamp .say { font-size: 1.0625rem; }
-  .screen { top: 9.5rem; right: 1.25rem; width: min(12rem, 58%); border-width: 5px; border-radius: 26px; }
+  .screen { top: 11rem; right: 1.25rem; width: min(12rem, 58%); border-width: 5px; border-radius: 26px; }
   .cat { left: 1.25rem; width: 6.5rem; }
   .p-ghost a { min-height: 14rem; }
   .ghost { width: 6rem; }
