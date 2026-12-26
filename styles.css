@@ -74,6 +74,9 @@ h2 { font-size: clamp(2.25rem, 4.6vw, 3.25rem); line-height: 1.2; letter-spacing
 .film { max-height: none; padding: 1.5rem; text-align: center; }
 .film video { display: block; height: 32rem; width: auto; max-width: 100%; margin-inline: auto; border-radius: 18px; background: #fff; }
 .film figcaption { margin-top: .75rem; font-size: 1rem; }
+.demo { margin-top: 3.5rem; }
+.demo video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--night); }
+.demo figcaption { margin-top: .75rem; color: var(--soft); font-size: 1rem; }
 
 /* 사례 */
 .case { margin-top: 4.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: start; }
